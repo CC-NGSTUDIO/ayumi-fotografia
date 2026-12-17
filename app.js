@@ -174,16 +174,3 @@ fetch("avaliacoes.json", { cache: "no-cache" }).then((r) => r.json()).then((d) =
   });
 }).catch(() => {}); // sem a lista, fica o link para o Google
 
-/* 6. Aviso de cookies: aparece depois da abertura */
-const avisoCookies = $(".cookies");
-let escolha = null;
-try { escolha = localStorage.getItem("ayumi-cookies"); } catch {}
-if (!escolha) {
-  const esperar = () => (document.getElementById("carregando") ? setTimeout(esperar, 300) : setTimeout(() => { avisoCookies.hidden = false; requestAnimationFrame(() => requestAnimationFrame(() => avisoCookies.classList.add("mostra"))); }, 700));
-  esperar();
-}
-$$("[data-cookies]").forEach((b) => b.addEventListener("click", () => {
-  try { localStorage.setItem("ayumi-cookies", b.dataset.cookies); } catch {}
-  avisoCookies.classList.remove("mostra");
-  setTimeout(() => (avisoCookies.hidden = true), reduzido ? 0 : 500);
-}));

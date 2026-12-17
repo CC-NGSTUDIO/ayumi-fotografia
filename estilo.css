@@ -317,16 +317,3 @@ section { scroll-margin-top: 84px; }
   *, *::before, *::after { animation: none !important; transition-duration: .01s !important; transition-delay: 0s !important; }
 }
 
-/* Aviso de cookies: some de vez com a resposta (só a escolha fica guardada) */
-.cookies { position: fixed; z-index: 60; right: 16px; bottom: 16px; width: min(380px, calc(100% - 32px)); display: grid; gap: 12px; padding: 22px; border-radius: 28px; background: #fff; color: var(--tinta); box-shadow: 0 0 0 1px rgb(10 48 64 / .08), 0 24px 50px -20px rgb(10 48 64 / .5); opacity: 0; transform: translateY(20px); transition: opacity .4s, transform .5s var(--ease); }
-.cookies.mostra { opacity: 1; transform: none; }
-.cookies[hidden] { display: none; }
-.cookies-titulo { font: 400 1.35rem/1.15 var(--display); }
-.cookies p { font-size: 15px; line-height: 1.5; text-wrap: pretty; }
-.cookies p a { color: inherit; text-underline-offset: 3px; }
-.cookies-acoes { display: flex; gap: 8px; }
-.pilula { flex: 1; height: 48px; border: 0; border-radius: 999px; background: var(--nevoa); color: var(--tinta); font: 600 16px/1 var(--corpo); cursor: pointer; transition: background-color .2s; }
-.pilula:hover { background: #d3ebf3; }
-.pilula--cheia { background: var(--petroleo); color: #fff; }
-.pilula--cheia:hover { background: var(--petroleo-escuro); }
-@media (prefers-reduced-motion: reduce) { .cookies { transition: none; } }
